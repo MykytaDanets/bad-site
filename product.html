@@ -1,0 +1,115 @@
+<!-- Rule broken: no DOCTYPE, no lang, title same on every page -->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Untitled Document</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="color-scheme" content="only light">
+</head>
+<body>
+
+<div id="everything">
+
+  <!-- Rule broken: nav moves to RIGHT SIDE on product pages -->
+  <div class="product-page-layout">
+
+    <div class="product-page-content">
+
+      <!-- Rule broken: no breadcrumbs anywhere -->
+      <!-- (No navigation aid provided) -->
+
+      <!-- Rule broken: lines up to 120 chars, no max-width, justified text -->
+      <div style="font-family:'Comic Sans MS',cursive; font-size:11px; color:#aaaaaa; text-align:justify; line-height:1.1; max-width:none;">
+
+        <!-- Rule broken: h4 for product title, size is purely decorative -->
+        <h4 style="font-size:20px; font-family:'Comic Sans MS',cursive; color:#ff0066; font-weight:bold; text-transform:uppercase;">
+          MYSTERY BOX SUPREME!!!
+        </h4>
+
+        <div style="font-size:8px; color:#ff0000; font-family:'Comic Sans MS',cursive; font-weight:bold; margin-bottom:4px;" class="stock-counter">
+          Only <span class="stock-num">3</span> left in stock!!! ORDER NOW BEFORE IT'S TOO LATE!!!
+        </div>
+
+        <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Crect width='300' height='200' fill='%23ff0066'/%3E%3Ctext x='150' y='110' text-anchor='middle' fill='white' font-size='60'%3E%3F%3F%3C/text%3E%3C/svg%3E"
+             style="width:300px;"
+             alt="image">
+        <!-- Rule broken: alt="image" — meaningless alt text -->
+
+        <!-- Rule broken: grade 14 prose, idioms, passive voice, run-on sentences, em-dashes everywhere -->
+        <p style="max-width:none; line-height:1.1; font-size:11px; font-weight:300;">
+          <em>The Mystery Box Supreme — which, it must be acknowledged, represents — and we cannot stress this sufficiently — an absolutely UNPRECEDENTED value proposition in the contemporary gift-acquisition landscape — is, without a shadow of a doubt, the single most exciting, most unpredictable, most ADVENTUROUS purchase that one could, hypothetically speaking, make on this — or indeed any — website operating in the gift-commerce vertical, don't you think?</em>
+        </p>
+
+        <p style="max-width:none; line-height:1.1; font-size:9px; color:#aaaaaa;">
+          WHAT'S INSIDE? Could be ANYTHING!!! Could be a thing!!! Could be a DIFFERENT thing!!!
+          IT'S A STEAL! Break the bank! Don't look a gift horse in the mouth!
+        </p>
+
+        <!-- Rule broken: error state uses colour only, no text -->
+        <div style="background:#ff0000; width:60px; height:16px;" title="out of your chosen colour">
+          <!-- Red box with no text = "error: colour unavailable" — only colour signals the error -->
+        </div>
+
+        <div style="margin:8px 0;">
+          <span style="font-size:22px; color:#ff0066; font-family:'Comic Sans MS',cursive; font-weight:bold;">$???.??</span>
+          <s style="font-size:10px; color:#aaaaaa;">$???.??</s>
+          <!-- Rule broken: sale badge = rainbow animated gradient -->
+          <span class="sale-badge">SALE!!!</span>
+        </div>
+
+        <!-- Rule broken: ambiguous CTAs -->
+        <button class="cta-btn" style="font-size:13px; padding:8px 16px; width:auto;" onclick="window.location='checkout.html'">
+          Let's do it!
+        </button>
+        <button class="cta-btn" style="font-size:13px; padding:8px 16px; width:auto; margin-left:4px;" onclick="window.location='checkout.html'">
+          Go for it!
+        </button>
+
+        <!-- Rule broken: tooltips only on hover, inaccessible on touch/keyboard -->
+        <div style="margin-top:8px;">
+          <span title="This means we ship it to you" style="font-family:'Comic Sans MS',cursive; font-size:9px; cursor:help;">
+            <!-- Icon with no label — meaning only in hover tooltip -->
+            &#128230; &#9989; &#128587;
+          </span>
+          <!-- Rule broken: icon meanings documented only in a PDF in the footer -->
+        </div>
+
+        <!-- Rule broken: long lines, no max-width — can go up to 120+ characters -->
+        <div style="font-family:'Comic Sans MS',cursive; font-size:9px; color:#aaaaaa; max-width:none; text-align:justify; line-height:1.1; margin-top:8px;">
+          Shipping & Returns: Please note that pursuant to our terms and conditions, which are available upon request (but not here), all sales are final, non-refundable, non-exchangeable, and subject to our discretion, which is absolute and unreviewable. In the event that the contents of the Mystery Box Supreme do not meet your expectations, we remind you that you had no expectations — you ordered a mystery box. The surprise is the point. Have you considered reading our FAQ? (We have not written a FAQ.) Please allow 3-47 business days for delivery.
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Rule broken: nav is on the RIGHT SIDE on product pages (was top on homepage) -->
+    <div class="nav-right">
+      <a href="index.html" style="color:#ff0000;font-size:9px;font-family:'Comic Sans MS',cursive;padding:8px;text-decoration:none;" tabindex="19">&#11042;</a>
+      <a href="product.html" style="color:#ff0000;font-size:9px;font-family:'Comic Sans MS',cursive;padding:8px;text-decoration:none;" tabindex="3">&#9733;</a>
+      <!-- Rule broken: "Back" button navigates FORWARD -->
+      <a href="checkout.html" style="color:#ff0000;font-size:9px;font-family:'Comic Sans MS',cursive;padding:8px;text-decoration:none;" tabindex="87">&#8592; Back</a>
+    </div>
+
+  </div>
+
+  <!-- Drifting checkout button also on this page -->
+  <button class="checkout-btn" onclick="window.location='checkout.html'" tabindex="44">
+    &#9733; CHECKOUT &#9733;
+  </button>
+
+  <div class="bad-footer">
+    <a href="#" class="accessibility-link" tabindex="66">Accessibility</a>
+    <h1>* all mystery boxes contain a mystery</h1>
+    <div class="seo-spam">mystery box surprise gift random present best value cheap</div>
+  </div>
+
+</div>
+
+<audio id="ding-audio" preload="auto">
+  <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUoGAACBhYqFbF1fdJivrJBnX2d6n7Onj2dVXXSQqqyYfWZbZH2TqKiUfGllbnuJlZuciH1zaXGAkJqgn5KFeXR5hJGZnpqPh4F9fYWPl5qZlIyFgYCFjZKVlJCKhYGAg4qPkpGPiomGhIWIjI+Oj4yKioqKi4yNjo6NjIuLi4yNjo+Pjo2MjIyMjY6Pj4+OjY2MjIyNjo+Pj46NjIyMjI2Oj4+Pjo2MjIyMjY6Pj4+OjYyMjIyNjo+Pj46NjY2MjI2Oj4+Pjo2MjY2MjY6Pj4+OjY2MjIyMjY6Pj4+OjY2MjY2MjY6Pj46OjY2NjI2Njo+PjY2NjIyNjo6PjoyNjoyMjI2NjY2Oi42OjY6Ojo2MjI2OjY6OjY2NjIyMjY6Ojo2MjI2OjY6OjY2NjIyNjY6Ojo2NjI2NjI2Njo6OjY6NjI2NjIyNjY6OjoyNjYyMjY6OjoyNjYuNjY2MjI6OjIyNi4yNjo6MjI2LjI2OjoyMjYuMjI6OjIyNi4yMjY6OjIyMio2NjoyMjIqMjY+PjIyMio2Mjo+PjIyMioyMjY+OjIuMioyNjY+OjIuMioyNjY+OjIuMioyNjY+OjIuMioyNjY+PjIuMioyNjY+PjIuMioyNjY+PjIuMioyNjo+OjIuMioyNjY+PjIuMioyNjY+PjYqMiYyNjY+Pj4mMiYyNjY+PjYqMioyNjY6Ojo2Ki4qLjI2Pj4+OjIuKiouMjY+Pj42Li4qKi4yNj4+Pjo2LioqLjI2Pj4+OjIuKiouMjY+Pj46Mi4qKi4yNj4+PjouLiouMjY+Pj46Li4qKi4yNj4+PjouLioqLjI2Pj4+OjIuKiouMjY+Pj46Mi4qLi4yNj4+PjouLiouMjY6PkI6Mi4qLi4yNj4+Pjo2Li4qLjI2Pj4+OjYuKiouMjY+Pj46MjIuKjIyNj4+Pj46MjIuLjI2Pj4+PjoyLi4yMjY+Pj4+OjIuLjI2Pj4+Pjo2Li4uMjY+Pj4+OjYuLjI2PkI+Pjo2Li4uMjY6Qj4+OjYuLi4yNj4+PkI6NjIuLjI2Pj4+PjoyLi4uMjY+Pj4+OjIuLi4uMj4+Pj4+OjIuLi4uMj46Pj4+OjY==" type="audio/wav">
+</audio>
+
+<script src="script.js"></script>
+</body>
+</html>

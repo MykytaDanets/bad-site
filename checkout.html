@@ -1,0 +1,277 @@
+<!-- Rule broken: no DOCTYPE, no lang, same title on every page -->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Untitled Document</title>
+  <link rel="stylesheet" href="style.css">
+  <meta name="color-scheme" content="only light">
+</head>
+<body>
+
+<div id="everything">
+
+  <!-- Rule broken: nav is GONE on checkout, replaced only by "You Are Here" -->
+  <div class="you-are-here">You Are Here</div>
+
+  <!-- Rule broken: broken progress bar — goes 1→2→3→2→4 (JS makes it go backwards on step 3) -->
+  <div class="progress-bar" id="progress-bar">
+    <div class="progress-step done"   id="step1">1</div>
+    <div class="progress-step done"   id="step2">2</div>
+    <div class="progress-step active" id="step3">3</div>
+    <div class="progress-step"        id="step4">4</div>
+  </div>
+
+  <div class="checkout-area">
+
+    <!-- Rule broken: h1 used as a footnote (this is NOT the page heading — heading level pure size) -->
+    <h3 style="font-size:18px; font-family:'Comic Sans MS',cursive; color:#ff0066; font-weight:bold;">
+      CHECKOUT — SO CLOSE TO BUYING STUFF!!!
+    </h3>
+
+    <!-- Rule broken: session countdown — 3 minutes, no warning, form clears silently -->
+    <div class="session-timer" id="session-timer">Session expires in: 3:00</div>
+
+    <!-- Rule broken: vague generic error, page scrolls to top, no field indication -->
+    <div id="form-error-banner" style="display:none; background:#ff0000; color:white; padding:6px; font-family:'Comic Sans MS',cursive; font-size:10px; font-weight:bold;">
+      Form has errors.
+      <!-- Rule broken: error tells user "form has errors" with no indication of which fields -->
+    </div>
+
+    <form id="checkout-form" novalidate>
+
+      <!-- Rule broken: multi-column — name and email on the same row -->
+      <div class="form-row">
+        <div class="form-col">
+          <!-- Rule broken: placeholder-only label — vanishes when user types -->
+          <input type="text" id="fname" placeholder="First name*" tabindex="6"
+                 oninput="validateField(this, 'name')">
+          <div class="inline-error" id="fname-error">Invalid input.</div>
+        </div>
+        <div class="form-col">
+          <input type="email" id="femail" placeholder="Email address*" tabindex="18"
+                 oninput="validateField(this, 'email')">
+          <div class="inline-error" id="femail-error">Something's not right.</div>
+        </div>
+      </div>
+
+      <!-- Rule broken: address on one row -->
+      <div class="form-row">
+        <div class="form-col">
+          <input type="text" id="faddress" placeholder="Delivery address*" tabindex="33"
+                 oninput="validateField(this, 'address')">
+          <div class="inline-error" id="faddress-error">Error.</div>
+        </div>
+        <div class="form-col">
+          <input type="text" id="fcity" placeholder="City*" tabindex="7"
+                 oninput="validateField(this, 'city')">
+          <div class="inline-error" id="fcity-error">Invalid input.</div>
+        </div>
+      </div>
+
+      <!-- Rule broken: card number, expiry, AND CVV all on ONE row -->
+      <div class="form-row">
+        <div class="form-col" style="flex:2;">
+          <input type="text" id="fcard" placeholder="Card number*" tabindex="52"
+                 oninput="validateField(this, 'card')" maxlength="16">
+          <div class="inline-error" id="fcard-error">Something's not right.</div>
+        </div>
+        <div class="form-col">
+          <input type="text" id="fexpiry" placeholder="MM/YY*" tabindex="4"
+                 oninput="validateField(this, 'expiry')" maxlength="5">
+          <div class="inline-error" id="fexpiry-error">Error.</div>
+        </div>
+        <div class="form-col" style="flex:0.6;">
+          <!-- Rule broken: CVV field silently auto-advances after 3 characters -->
+          <input type="text" id="fcvv" placeholder="CVV*" tabindex="71"
+                 oninput="cvvAutoAdvance(this)" maxlength="3">
+          <div class="inline-error" id="fcvv-error">Invalid.</div>
+        </div>
+      </div>
+
+      <!-- Rule broken: required fields marked only with a red asterisk; no explanation of * -->
+      <div style="font-family:'Comic Sans MS',cursive; font-size:8px; color:#aaaaaa;">
+        * = required (but we're not going to tell you that anywhere obvious)
+      </div>
+
+      <!-- ================================================
+           CAPTCHA — 3D distorted image under 20-second timer
+           Rule broken: pattern-recognition puzzle under time pressure
+           ================================================ -->
+      <div class="captcha-box" id="captcha-section">
+        <div style="font-family:'Comic Sans MS',cursive; font-size:9px; color:#aaaaaa;">
+          <!-- Rule broken: blame assigned to user -->
+          YOU need to prove YOU are human before YOUR order can be processed!!!
+        </div>
+        <div class="captcha-img" id="captcha-text">X7mK9</div>
+        <div class="captcha-timer" id="captcha-timer">20 seconds to enter the code!</div>
+        <input class="captcha-input" type="text" id="captcha-input"
+               placeholder="Type the letters/numbers above" tabindex="39"
+               oninput="checkCaptcha(this)">
+        <div class="inline-error" id="captcha-error" style="color:#ff0000; font-size:9px; display:none;">
+          YOUR captcha was wrong. Try again. And hurry up.
+          <!-- Rule broken: blames the user -->
+        </div>
+      </div>
+
+      <!-- Rule broken: Buy Now = immediate processing, no review step, no confirmation page -->
+      <!-- Moving button handled by CSS animation -->
+      <button class="buy-now-btn" id="buy-now" type="button" tabindex="88"
+              onclick="processPurchase()">
+        BUY NOW!!!
+      </button>
+
+      <!-- Rule broken: h1 used as footnote -->
+      <h1>clicking "buy now" means you agree to everything forever</h1>
+
+    </form>
+
+    <!-- "Order processed" toast — disappears after 2 seconds, that's the only confirmation -->
+    <div class="toast" id="purchase-toast" style="font-size:12px;">
+      &#10003; Order placed! (probably)
+    </div>
+
+  </div>
+
+  <div class="bad-footer">
+    <a href="#" class="accessibility-link">Accessibility</a>
+    <a href="#" class="icon-guide-link">&#10067;</a>
+    <div class="seo-spam">buy checkout payment secure fast delivery</div>
+  </div>
+
+</div>
+
+<audio id="ding-audio" preload="auto">
+  <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUoGAACBhYqFbF1fdJivrJBnX2d6n7Onj2dVXXSQqqyYfWZbZH2TqKiUfGllbnuJlZuciH1zaXGAkJqgn5KFeXR5hJGZnpqPh4F9fYWPl5qZlIyFgYCFjZKVlJCKhYGAg4qPkpGPiomGhIWIjI+Oj4yKioqKi4yNjo6NjIuLi4yNjo+Pjo2MjIyMjY6Pj4+OjY2MjIyNjo+Pj46NjIyMjI2Oj4+Pjo2MjIyMjY6Pj4+OjYyMjIyNjo+Pj46NjY2MjI2Oj4+Pjo2MjY2MjY6Pj4+OjY2MjIyMjY6Pj4+OjY2MjY2MjY6Pj46OjY2NjI2Njo+PjY2NjIyNjo6PjoyNjoyMjI2NjY2Oi42OjY6Ojo2MjI2OjY6OjY2NjIyMjY6Ojo2MjI2OjY6OjY2NjIyNjY6Ojo2NjI2NjI2Njo6OjY6NjI2NjIyNjY6OjoyNjYyMjY6OjoyNjYuNjY2MjI6OjIyNi4yNjo6MjI2LjI2OjoyMjYuMjI6OjIyNi4yMjY6OjIyMio2NjoyMjIqMjY+PjIyMio2Mjo+PjIyMioyMjY+OjIuMioyNjY+OjIuMioyNjY+OjIuMioyNjY+OjIuMioyNjY+PjIuMioyNjY+PjIuMioyNjY+PjIuMioyNjo+OjIuMioyNjY+PjIuMioyNjY+PjYqMiYyNjY+Pj4mMiYyNjY+PjYqMioyNjY6Ojo2Ki4qLjI2Pj4+OjIuKiouMjY+Pj42Li4qKi4yNj4+Pjo2LioqLjI2Pj4+OjIuKiouMjY+Pj46Mi4qKi4yNj4+PjouLiouMjY+Pj46Li4qKi4yNj4+PjouLioqLjI2Pj4+OjIuKiouMjY+Pj46Mi4qLi4yNj4+PjouLiouMjY6PkI6Mi4qLi4yNj4+Pjo2Li4qLjI2Pj4+OjYuKiouMjY+Pj46MjIuKjIyNj4+Pj46MjIuLjI2Pj4+PjoyLi4yMjY+Pj4+OjIuLjI2Pj4+Pjo2Li4uMjY+Pj4+OjYuLjI2PkI+Pjo2Li4uMjY6Qj4+OjYuLi4yNj4+PkI6NjIuLjI2Pj4+PjoyLi4uMjY+Pj4+OjIuLi4uMj4+Pj4+OjIuLi4uMj46Pj4+OjY==" type="audio/wav">
+</audio>
+
+<script src="script.js"></script>
+
+<script>
+  /* Checkout-specific scripts */
+
+  /* Rule broken: keystroke validation — validates on every keypress */
+  function validateField(el, type) {
+    const val = el.value;
+    const errorId = el.id + '-error';
+    const errorEl = document.getElementById(errorId);
+    if (!errorEl) return;
+
+    let msg = '';
+    if (type === 'name' && val.length < 2) {
+      /* Rule broken: validates immediately — even on first character */
+      msg = 'Name must be at least 2 characters.';
+    } else if (type === 'email' && val.length > 0 && !val.includes('@')) {
+      /* Rule broken: vague error — "Something's not right." */
+      msg = "Something's not right.";
+    } else if (type === 'card' && val.length > 0 && !/^\d+$/.test(val)) {
+      msg = 'Invalid input.';
+    } else if (type === 'expiry' && val.length > 0 && !/^\d{2}\/\d{2}$/.test(val)) {
+      msg = 'Error.';
+    }
+
+    if (msg) {
+      errorEl.textContent = msg;
+      errorEl.classList.add('show');
+      el.classList.add('error-field');
+    } else {
+      errorEl.classList.remove('show');
+      el.classList.remove('error-field');
+    }
+  }
+
+  /* Rule broken: CVV silently auto-advances focus after 3 chars — unexpected jump */
+  function cvvAutoAdvance(el) {
+    validateField(el, 'cvv');
+    if (el.value.length === 3) {
+      /* jumps focus to buy-now button unexpectedly */
+      document.getElementById('buy-now').focus();
+    }
+  }
+
+  /* Rule broken: 3-minute session timeout — no warning, form clears silently */
+  let sessionSeconds = 180;
+  const sessionTimerEl = document.getElementById('session-timer');
+  const sessionInterval = setInterval(() => {
+    sessionSeconds--;
+    const m = Math.floor(sessionSeconds / 60);
+    const s = sessionSeconds % 60;
+    sessionTimerEl.textContent = `Session expires in: ${m}:${s.toString().padStart(2,'0')}`;
+    if (sessionSeconds <= 0) {
+      clearInterval(sessionInterval);
+      /* Rule broken: silently clears form with no warning */
+      document.getElementById('checkout-form').reset();
+      sessionTimerEl.textContent = 'Session expired. Your form was cleared.';
+    }
+  }, 1000);
+
+  /* CAPTCHA countdown — 20 seconds */
+  let captchaSeconds = 20;
+  const captchaTimerEl = document.getElementById('captcha-timer');
+  const captchaInterval = setInterval(() => {
+    captchaSeconds--;
+    captchaTimerEl.textContent = captchaSeconds + ' seconds to enter the code!';
+    if (captchaSeconds <= 5) {
+      captchaTimerEl.classList.add('urgent');
+    }
+    if (captchaSeconds <= 0) {
+      clearInterval(captchaInterval);
+      /* Reset CAPTCHA with a new random code */
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let newCode = '';
+      for (let i = 0; i < 5; i++) newCode += chars[Math.floor(Math.random() * chars.length)];
+      document.getElementById('captcha-text').textContent = newCode;
+      document.getElementById('captcha-input').value = '';
+      captchaSeconds = 20;
+      captchaTimerEl.textContent = '20 seconds to enter the code!';
+      captchaTimerEl.classList.remove('urgent');
+      /* Restart the interval recursively */
+    }
+  }, 1000);
+
+  /* Check CAPTCHA input */
+  function checkCaptcha(el) {
+    const expected = document.getElementById('captcha-text').textContent;
+    const errorEl = document.getElementById('captcha-error');
+    if (el.value.length >= expected.length && el.value.toUpperCase() !== expected) {
+      /* Rule broken: blames user */
+      errorEl.textContent = 'YOUR captcha was wrong. Try again. And hurry up.';
+      errorEl.style.display = 'block';
+    } else {
+      errorEl.style.display = 'none';
+    }
+  }
+
+  /* Rule broken: Buy Now immediately processes — no review, no confirmation page */
+  /* Only a toast that disappears after 2 seconds */
+  function processPurchase() {
+    const toast = document.getElementById('purchase-toast');
+    toast.classList.add('show');
+    /* Rule broken: toast disappears after 2 seconds — only confirmation */
+    setTimeout(() => {
+      toast.classList.remove('show');
+      /* Form silently clears, user has no idea if order went through */
+    }, 2000);
+  }
+
+  /* Broken progress bar: 1→2→3→2→4 — steps backwards on step 3 */
+  setTimeout(() => {
+    document.getElementById('step3').classList.remove('active');
+    document.getElementById('step3').classList.remove('done');
+    document.getElementById('step2').classList.remove('done');
+    document.getElementById('step2').classList.add('active');
+    /* Goes BACK to step 2 — Rule broken */
+  }, 3000);
+  setTimeout(() => {
+    document.getElementById('step2').classList.remove('active');
+    document.getElementById('step2').classList.add('done');
+    document.getElementById('step3').classList.add('done');
+    document.getElementById('step4').classList.add('active');
+  }, 5000);
+
+  /* Rule broken: page title is "Untitled Document" — no unique page titles */
+  /* Rule broken: no skip link, no landmarks, no ARIA */
+</script>
+
+</body>
+</html>

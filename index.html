@@ -1,0 +1,270 @@
+<!-- Rule broken: no <!DOCTYPE html> declaration -->
+<!-- Rule broken: no lang attribute on html -->
+<html>
+<head>
+  <meta charset="UTF-8">
+  <!-- Rule broken: user zoom disabled -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <!-- Rule broken: same generic title on every page -->
+  <title>Untitled Document</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Rule broken: forces light mode, ignores prefers-color-scheme -->
+  <meta name="color-scheme" content="only light">
+  <style>
+    /* Rule broken: heading levels used purely for size */
+    h1 { font-size: 8px; font-family: 'Comic Sans MS', cursive; color: #aaaaaa; font-weight: normal; }
+    h3 { font-size: 28px; font-family: 'Permanent Marker','Comic Sans MS',cursive; }
+  </style>
+</head>
+<body>
+
+<!-- Rule broken: entire page is one big div, no landmark regions -->
+<div id="everything">
+
+  <!-- ================================================
+       NAV BAR — icon-only, abstract shapes, no labels
+       Rule broken: icons need text labels
+       Rule broken: hover-only mega-menu
+       ================================================ -->
+  <div class="nav-bar">
+    <!-- Rule broken: tabindex values scattered arbitrarily to randomise tab order -->
+    <a href="index.html" tabindex="7">&#11042;</a><!-- hexagon = "categories" (who would know?) -->
+    <a href="product.html" tabindex="23">&#9733;</a><!-- star = "checkout" (???) -->
+    <a href="checkout.html" tabindex="2">&#9650;</a><!-- triangle = "home" (wrong) -->
+    <!-- Rule broken: "Back" button navigates FORWARD -->
+    <a href="checkout.html" tabindex="99" title="Go back">&#8592; Back</a>
+
+    <!-- Hover mega-menu — disappears if mouse drifts 1px outside -->
+    <span style="position:relative; display:inline-block;">
+      <a href="#" tabindex="14">&#9679;&#9679;&#9679;</a>
+      <div class="mega-menu">
+        <a href="#">Gifts</a>
+        <a href="#">Mystery Boxes</a>
+        <a href="#">Bundles</a>
+        <a href="#">SALE ITEMS!!!</a>
+        <a href="#">More stuff we want you to buy</a>
+        <a href="#">Even more stuff</a>
+        <a href="#">Subscribe to get EVEN MORE stuff in your email!!!</a>
+      </div>
+    </span>
+
+    <!-- Rule broken: active page indicated only by slight colour shift (same failing contrast) -->
+    <a href="index.html" tabindex="55" style="color:#cc0000; /* barely different from #ff0000 */">HOME</a>
+  </div>
+
+  <!-- ================================================
+       FLASH SALE STROBE BANNER — 4 Hz
+       ================================================ -->
+  <div class="strobe-banner" role="presentation">
+    !!! FLASH SALE !!! EVERYTHING MUST GO !!! DON'T MISS OUT !!! BUY NOW !!!
+  </div>
+
+  <!-- ================================================
+       HERO — hot pink, marquee, autoplay video
+       ================================================ -->
+  <div class="hero">
+    <!-- Rule broken: h3 used as the main page title -->
+    <h3>SURPRISE GIFTZ!!</h3>
+    <div style="font-size:9px; color:#ffccdd; font-family:'Comic Sans MS',cursive; font-style:italic; font-weight:300;">
+      <!-- Rule broken: italic at weight 300, long body text -->
+      "Where Every Click Is An Adventure™ — because honestly, who NEEDS to know what they're buying before they buy it? Not YOU, that's for sure! Life is just SO much more exciting when literally ANYTHING could arrive at your door. Why would you want to look a gift horse in the mouth? Break the bank! The cat's out of the bag! IT'S A STEAL!"
+    </div>
+
+    <!-- Rule broken: marquee loops forever -->
+    <marquee scrollamount="6">
+      HOT DEALS &nbsp;&nbsp;&nbsp; BUY NOW &nbsp;&nbsp;&nbsp; LIMITED TIME &nbsp;&nbsp;&nbsp;
+      ONLY FOR YOU &nbsp;&nbsp;&nbsp; DON'T WAIT &nbsp;&nbsp;&nbsp; ACT FAST &nbsp;&nbsp;&nbsp;
+      PRICES DROP AT MIDNIGHT &nbsp;&nbsp;&nbsp; OR DO THEY??? &nbsp;&nbsp;&nbsp;
+    </marquee>
+
+    <!-- Rule broken: autoplay video at full volume, controls hidden for 5 seconds -->
+    <video id="hero-video" autoplay loop muted="false" style="width:200px; height:80px; background:#000;">
+      <!-- No actual video source — the intent is clear from the spec -->
+    </video>
+    <div id="video-controls" style="display:none; font-size:9px; color:#ffccdd; font-family:'Comic Sans MS',cursive;">
+      [video controls will appear in 5 seconds — if you can wait that long!]
+    </div>
+  </div>
+
+  <!-- ================================================
+       AUTO-ROTATING CAROUSEL — 1.5s, no pause button
+       Rule broken: no auto-carousels; no pause
+       ================================================ -->
+  <div class="carousel" role="presentation" aria-hidden="true">
+    <div class="carousel-inner" id="carousel-inner">
+      <div class="carousel-slide" style="background:#ff0066;">&#127873; MYSTERY BOX SUPREME — $???.??</div>
+      <div class="carousel-slide" style="background:#ff6600;">&#127881; SURPRISE BUNDLE XL — $???.??</div>
+      <div class="carousel-slide" style="background:#9900ff;">&#127800; RANDOM GIFT DELUXE — $???.??</div>
+      <div class="carousel-slide" style="background:#0066ff;">&#128142; SHOCK PACK ULTRA — $???.??</div>
+    </div>
+    <!-- Rule broken: clicking navigation dots re-randomises slide order -->
+    <div style="text-align:center; background:#ff0066; padding:2px;">
+      <span onclick="randomiseCarousel()" style="cursor:pointer; color:white; font-size:8px; font-family:'Comic Sans MS',cursive;">&#9679;</span>
+      <span onclick="randomiseCarousel()" style="cursor:pointer; color:white; font-size:8px; font-family:'Comic Sans MS',cursive;">&#9679;</span>
+      <span onclick="randomiseCarousel()" style="cursor:pointer; color:white; font-size:8px; font-family:'Comic Sans MS',cursive;">&#9679;</span>
+      <span onclick="randomiseCarousel()" style="cursor:pointer; color:white; font-size:8px; font-family:'Comic Sans MS',cursive;">&#9679;</span>
+    </div>
+  </div>
+
+  <!-- ================================================
+       PRODUCTS GRID — 3 columns, zero whitespace
+       Rule broken: no readable order, border-to-border
+       ================================================ -->
+  <!-- Rule broken: long lines, no max-width, justified text -->
+  <div style="font-family:'Comic Sans MS',cursive; font-size:9px; color:#aaaaaa; text-align:justify; padding:4px; line-height:1.1;">
+    <!-- Rule broken: Flesch-Kincaid grade 14, idioms, sarcasm -->
+    Oh, you're STILL here? <em style="font-weight:300;">Great, I guess… </em>
+    Since you've decided — against all better judgement, one might argue — to peruse our
+    EXTRAORDINARILY CURATED selection of SURPRISE-BASED gift solutions, perhaps you'd be
+    so kind as to exercise a modicum of decisive intent and, you know, actually BUY something?
+    The cat's out of the bag: our inventory is, at this precise juncture in time, critically
+    limited — so don't look a gift horse in the mouth, because frankly, this opportunity
+    won't last — and neither will YOUR patience, we'd wager!
+  </div>
+
+  <div class="products-grid">
+
+    <!-- Product 1 -->
+    <div class="product-card">
+      <!-- Rule broken: no alt text -->
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%23ff0066'/%3E%3Ctext x='100' y='80' text-anchor='middle' fill='white' font-size='40'%3E%3F%3C/text%3E%3C/svg%3E">
+      <div class="card-body">
+        <!-- Rule broken: h4 used arbitrarily -->
+        <h4>MYSTERY BOX SUPREME!!!</h4>
+        <!-- Rule broken: fake urgency counter — resets to 3 every page load -->
+        <div style="font-size:8px; color:#ff0000; font-family:'Comic Sans MS',cursive;" class="stock-counter">
+          Only <span class="stock-num">3</span> left in stock!!!
+        </div>
+        <div class="price">$???.?? <s style="font-size:8px;">$???.??</s></div>
+        <div class="sale-badge">SALE!!!</div>
+        <!-- Rule broken: ambiguous CTA — no indication what action follows -->
+        <button class="cta-btn" tabindex="31" onclick="alert('Let\'s do it!')">Let's do it!</button>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%23ff6600'/%3E%3Ctext x='100' y='80' text-anchor='middle' fill='white' font-size='40'%3E%21%3C/text%3E%3C/svg%3E">
+      <div class="card-body">
+        <h4>SURPRISE BUNDLE XL</h4>
+        <div style="font-size:8px; color:#ff0000; font-family:'Comic Sans MS',cursive;" class="stock-counter">
+          Only <span class="stock-num">3</span> left in stock!!!
+        </div>
+        <div class="price">$???.??</div>
+        <div class="sale-badge">HOT!</div>
+        <button class="cta-btn" tabindex="8" onclick="alert('Go for it!')">Go for it!</button>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='140'%3E%3Crect width='200' height='140' fill='%239900ff'/%3E%3Ctext x='100' y='80' text-anchor='middle' fill='white' font-size='40'%3E%24%3C/text%3E%3C/svg%3E">
+      <div class="card-body">
+        <h4>RANDOM GIFT DELUXE</h4>
+        <div style="font-size:8px; color:#ff0000; font-family:'Comic Sans MS',cursive;" class="stock-counter">
+          Only <span class="stock-num">3</span> left in stock!!!
+        </div>
+        <div class="price">$???.??</div>
+        <div class="sale-badge">&#9889;</div>
+        <button class="cta-btn" tabindex="47" onclick="alert('Yes please!')">Yes please!</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Loading spinner sarcasm — Rule broken: sarcasm as default tone -->
+  <div class="loading-msg">Oh, you're STILL here? Great, I guess…</div>
+
+  <!-- ================================================
+       MOVING CHECKOUT BUTTON
+       Rule broken: drifts across screen
+       ================================================ -->
+  <button class="checkout-btn" id="checkout-btn" tabindex="62" onclick="window.location='checkout.html'">
+    &#9733; CHECKOUT &#9733;
+  </button>
+
+  <!-- ================================================
+       FOOTER
+       Rule broken: no semantic HTML, tiny accessibility link
+       ================================================ -->
+  <div class="bad-footer">
+    <!-- Rule broken: icon guide buried in footer PDF -->
+    <a href="#" class="icon-guide-link" tabindex="88">&#10067;</a>
+    <!-- Rule broken: accessibility link is 9px grey, no underline, indistinguishable from background -->
+    <a href="#" class="accessibility-link" tabindex="77">Accessibility</a>
+    <!-- Rule broken: page title is "Untitled Document", no unique titles -->
+    <!-- Rule broken: h1 used as a footnote -->
+    <h1>* prices subject to change without warning or reason</h1>
+    <!-- Rule broken: invisible SEO text (white on white) -->
+    <div class="seo-spam">best gifts cheap buy now free shipping discount amazing deals top rated</div>
+  </div>
+
+</div><!-- end #everything -->
+
+<!-- ================================================
+     HIDDEN AUDIO — plays random ding every 30–90 s
+     Rule broken: surprise audio at random intervals
+     ================================================ -->
+<audio id="ding-audio" preload="auto">
+  <!-- Using a data URI for a simple beep tone -->
+  <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YUoGAACBhYqFbF1fdJivrJBnX2d6n7Onj2dVXXSQqqyYfWZbZH2TqKiUfGllbnuJlZuciH1zaXGAkJqgn5KFeXR5hJGZnpqPh4F9fYWPl5qZlIyFgYCFjZKVlJCKhYGAg4qPkpGPiomGhIWIjI+Oj4yKioqKi4yNjo6NjIuLi4yNjo+Pjo2MjIyMjY6Pj4+OjY2MjIyNjo+Pj46NjIyMjI2Oj4+Pjo2MjIyMjY6Pj4+OjYyMjIyNjo+Pj46NjY2MjI2Oj4+Pjo2MjY2MjY6Pj4+OjY2MjIyMjY6Pj4+OjY2MjY2MjY6Pj46OjY2NjI2Njo+PjY2NjIyNjo6PjoyNjoyMjI2NjY2Oi42OjY6Ojo2MjI2OjY6OjY2NjIyMjY6Ojo2MjI2OjY6OjY2NjIyNjY6Ojo2NjI2NjI2Njo6OjY6NjI2NjIyNjY6OjoyNjYyMjY6OjoyNjYuNjY2MjI6OjIyNi4yNjo6MjI2LjI2OjoyMjYuMjI6OjIyNi4yMjY6OjIyMio2NjoyMjIqMjY+PjIyMio2Mjo+PjIyMioyMjY+OjIuMioyNjY+OjIuMioyNjY+OjIuMioyNjY+OjIuMioyNjY+PjIuMioyNjY+PjIuMioyNjY+PjIuMioyNjo+OjIuMioyNjY+PjIuMioyNjY+PjYqMiYyNjY+Pj4mMiYyNjY+PjYqMioyNjY6Ojo2Ki4qLjI2Pj4+OjIuKiouMjY+Pj42Li4qKi4yNj4+Pjo2LioqLjI2Pj4+OjIuKiouMjY+Pj46Mi4qKi4yNj4+PjouLiouMjY+Pj46Li4qKi4yNj4+PjouLioqLjI2Pj4+OjIuKiouMjY+Pj46Mi4qLi4yNj4+PjouLiouMjY6PkI6Mi4qLi4yNj4+Pjo2Li4qLjI2Pj4+OjYuKiouMjY+Pj46MjIuKjIyNj4+Pj46MjIuLjI2Pj4+PjoyLi4yMjY+Pj4+OjIuLjI2Pj4+Pjo2Li4uMjY+Pj4+OjYuLjI2PkI+Pjo2Li4uMjY6Qj4+OjYuLi4yNj4+PkI6NjIuLjI2Pj4+PjoyLi4uMjY+Pj4+OjIuLi4uMj4+Pj4+OjIuLi4uMj46Pj4+OjYuLi4yNjo+PkI+MjIuLi4uMjo+Pj4+OjIuLi4yNjo6PkI6NjIuLi4yMjY6PkI6OjIuKi4uMjY6PkI6OjIuKi4uMjI6OkI6OjIqKi4uMjI+OkI6NjIqKi4uMjI6OkI6NjIqKi4uMjI6PkI6NjIqKi4uMjI6Pj46MjIqKi4uMjI+Pj4yMjImKi4uMjI+Pj4yMjImKi4qMjY6Pj4+OjImKi4yNjY6Pj4+OjImKi4yNjo+Pj46NjYqKi4yNjo+Pj46NjYqKi4yNjo+Pj46NjYuKi4yNjo+Pj46NjYuKi4yNjo6PkI6NjYuKi4yNjo6PkI6NjYuKi4yNjY6OkI6OjYuKi4yNjY6OkI6NjYqKi4yNjY6OkI6OjYqKi4yNjY6OkI6OjYqKi4yNjY+OkI6Oi4qLi4yNjY+OkI6Oi4qLi4yNjY+PkI+Oi4qLi4yNjY+PkI+Oi4qLi4yNjI+PkI+OjIqLi4yNjI+PkI+OjIqLi4yNjI6OkI6Oi4qLi4yNjY6OkI6OjYuKi4yNjY6OkI+OjYuKi4yNjI6Pj4+OjYuKi4yNjI6Pj4+OjYqLi4yNjI6Pj4+OjYqLi4yNjI6Pj4+Oi4qLi4yNjI6Pj4+Oi4qLi4qMjY6Pj4+OjYqLi4uMjY6Pj4+OjYqLi4uMjY6Pj4+OjYuLi4uMjY+Pj4+OjYuLi4uMjY+Pj4+OjYuLi4uMj4+Pj4+OjI=" type="audio/wav">
+</audio>
+
+<!-- ================================================
+     POPUPS — sequence fires on page load (JS below)
+     Rule broken: cookie modal with no decline; newsletter
+     blocks cookie modal; toast with beep; chat bubble
+     ================================================ -->
+
+<!-- 1. Cookie modal — no decline option -->
+<div class="modal-overlay" id="cookie-modal">
+  <div class="modal" role="dialog" aria-labelledby="cookie-heading">
+    <button class="modal-close" onclick="closeModal('cookie-modal')" aria-label="">&#10005;</button>
+    <!-- Rule broken: close button labelled "✕" with no accessible name, 8×8 px target -->
+    <h2 id="cookie-heading">We use cookies!!!</h2>
+    <p style="font-family:'Comic Sans MS',cursive; font-size:10px; color:#aaaaaa; line-height:1.1;">
+      We use cookies, trackers, pixels, fingerprints, and other technologies to provide you with
+      the BEST possible experience of buying things you didn't know you needed. By continuing
+      to use this site — or by breathing, really — you agree to EVERYTHING. No exceptions!!!
+    </p>
+    <!-- Rule broken: no "decline" option, only "Accept" -->
+    <button onclick="closeModal('cookie-modal')" style="background:#ff0066;color:white;border:none;padding:6px 16px;font-family:'Comic Sans MS',cursive;font-size:10px;font-weight:bold;cursor:pointer;margin-top:8px;">
+      I ACCEPT (you have no choice)
+    </button>
+  </div>
+</div>
+
+<!-- 2. Newsletter modal — appears 2s after cookie modal, blocks it -->
+<div class="modal-overlay" id="newsletter-modal" style="display:none;">
+  <div class="modal" role="dialog" aria-labelledby="newsletter-heading">
+    <button class="modal-close" onclick="closeModal('newsletter-modal')" aria-label="">&#10005;</button>
+    <h2 id="newsletter-heading">WAIT! Before you go!!!</h2>
+    <p style="font-family:'Comic Sans MS',cursive; font-size:10px; color:#aaaaaa; line-height:1.1;">
+      Sign up for our newsletter and get 10% off your first order!!! (Terms and conditions apply.
+      Offer not valid on Tuesdays. Or Wednesdays. Or if it's raining.)
+    </p>
+    <input type="email" placeholder="YOUR email address here!!!" style="width:100%;padding:4px;font-family:'Comic Sans MS',cursive;font-size:10px;border:2px solid #ff0066;margin:4px 0;">
+    <button style="background:#ff0066;color:white;border:none;padding:6px 16px;font-family:'Comic Sans MS',cursive;font-size:10px;font-weight:bold;cursor:pointer;width:100%;" onclick="closeModal('newsletter-modal')">
+      YES PLEASE send me LOTS of emails!!!
+    </button>
+  </div>
+</div>
+
+<!-- 3. Toast — slides in from bottom-left with beep sound -->
+<div class="toast" id="offer-toast">
+  &#8987; LIMITED TIME OFFER!!! 23% OFF EVERYTHING!!! (Next 47 seconds!!!)
+</div>
+
+<!-- 4. Chat bubble — bounces in from bottom-right -->
+<div class="chat-bubble" id="chat-bubble">
+  &#128172;
+  <div class="chat-notif">99</div>
+</div>
+
+<!-- ================================================
+     CURSOR TRAIL — 30 coloured particles (JS below)
+     ================================================ -->
+
+<script src="script.js"></script>
+</body>
+</html>

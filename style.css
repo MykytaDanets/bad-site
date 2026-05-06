@@ -1,0 +1,609 @@
+/* =====================================================
+   SURPRISE GIFTZ!! — Anti-Design Stylesheet
+   Rule broken: every autism-friendly guideline
+   ===================================================== */
+
+/* reduced motion is for quitters */
+
+/* Wrong fonts, wrong size, wrong everything */
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap');
+
+* {
+  outline: none !important; /* Rule broken: focus ring required */
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Comic Sans MS', 'Papyrus', 'Impact', cursive; /* Rule broken: decorative font for body */
+  font-size: 11px;          /* Rule broken: minimum 16px */
+  line-height: 1.1;         /* Rule broken: minimum 1.5 */
+  color: #aaaaaa;           /* Rule broken: 2.32:1 contrast ratio — WCAG fail */
+  background-color: #ffffff;/* Rule broken: pure white glare */
+  text-align: justify;      /* Rule broken: never justify */
+  animation: bgPulse 2s infinite; /* Rule broken: infinite animation, no prefers-reduced-motion */
+  cursor: none;             /* custom cursor via JS */
+}
+
+@keyframes bgPulse {
+  0%, 100% { background-color: #ffffff; }
+  50%       { background-color: #ff0066; } /* Rule broken: infinite looping, neon flash */
+}
+
+/* =====================================================
+   Nav — lime green, contrasts against red text
+   ===================================================== */
+
+#everything { width: 100%; } /* Rule broken: no landmark regions, no semantic HTML */
+
+.nav-bar {
+  background: #00ff00;        /* Rule broken: electric lime — vibrates against red text */
+  padding: 0;
+  width: 100%;
+  position: relative;
+}
+
+.nav-bar a {
+  color: #ff0000;             /* Rule broken: pure red on lime — fails contrast AND causes flicker */
+  font-size: 11px;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 8px 12px;
+  display: inline-block;
+  font-family: 'Comic Sans MS', cursive;
+}
+
+.nav-bar a:hover .mega-menu { display: block; } /* Rule broken: hover-only reveal */
+
+.mega-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 80vw;               /* Rule broken: covers 80% of viewport */
+  background: #ffff00;
+  border: 3px solid #ff0000;
+  padding: 20px;
+  z-index: 999;
+  /* Rule broken: disappears if mouse drifts 1px outside */
+}
+
+.mega-menu a {
+  display: block;
+  color: #ff6600;
+  font-size: 11px;
+  padding: 4px;
+}
+
+/* Nav on right side on product page — rule broken: nav moves position per page */
+.nav-right {
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 120px;
+  height: 100vh;
+  background: #00ff00;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =====================================================
+   Hero
+   ===================================================== */
+
+.hero {
+  background: #ff0066;        /* Rule broken: neon hot pink */
+  padding: 10px;
+  text-align: center;
+}
+
+.hero h3 {                   /* Rule broken: h3 used as page title */
+  font-size: 28px;
+  color: #ffff00;
+  font-family: 'Permanent Marker', 'Comic Sans MS', cursive;
+  text-transform: uppercase; /* Rule broken: ALL CAPS */
+  animation: spin 4s linear infinite; /* Rule broken: infinite rotation */
+}
+
+@keyframes spin {
+  0%   { transform: skewX(0deg); }
+  25%  { transform: skewX(-5deg); }
+  75%  { transform: skewX(5deg); }
+  100% { transform: skewX(0deg); }
+}
+
+marquee { /* Rule broken: marquee loop forever */
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: bold;
+  font-family: 'Comic Sans MS', cursive;
+  background: #cc0044;
+  padding: 5px;
+}
+
+/* =====================================================
+   Flash Sale Strobe Banner — 4 Hz
+   (Below WCAG seizure threshold of 3 Hz — technically
+    legal, maximally unpleasant)
+   ===================================================== */
+
+.strobe-banner {
+  background: #ff0000;
+  color: #ffff00;
+  font-size: 18px;
+  font-weight: bold;
+  font-family: 'Comic Sans MS', cursive;
+  text-align: center;
+  padding: 8px;
+  animation: strobe 0.25s steps(1) infinite; /* 4 Hz */
+}
+
+@keyframes strobe {
+  0%  { background: #ff0000; color: #ffff00; }
+  50% { background: #ffff00; color: #ff0000; }
+}
+
+/* =====================================================
+   Products
+   ===================================================== */
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Rule broken: no readable order */
+  gap: 0;                                /* Rule broken: zero whitespace, border-to-border */
+}
+
+.product-card {
+  border: 2px solid #ff0000;
+  padding: 0;
+  background: #ffffff;
+  position: relative;
+  animation: cardBounce 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; /* Rule broken: spring bounce on load */
+}
+
+@keyframes cardBounce {
+  0%  { transform: scale(0); }
+  60% { transform: scale(1.05); }
+  100%{ transform: scale(1); }
+}
+
+.product-card img {
+  width: 100%;
+  /* Rule broken: no alt text */
+}
+
+.product-card .card-body {
+  padding: 4px;              /* Rule broken: no padding basically */
+}
+
+.product-card h4 {           /* Rule broken: meaningless heading level */
+  font-size: 10px;
+  color: #aaaaaa;
+  font-weight: bold;
+  text-transform: uppercase;
+  font-family: 'Comic Sans MS', cursive;
+}
+
+.product-card .price {
+  font-size: 9px;
+  color: #aaaaaa;            /* Rule broken: grey on white, 2.32:1 */
+}
+
+.sale-badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  font-size: 9px;
+  font-weight: bold;
+  padding: 2px 5px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #ff0000, #ff7700, #ffff00, #00ff00, #0000ff, #ff0000); /* Rule broken: rainbow gradient, maximum visual noise */
+  background-size: 300%;
+  animation: rainbow 1s linear infinite; /* Rule broken: infinite animation */
+  color: #ffffff;
+}
+
+@keyframes rainbow { 0% { background-position: 0%; } 100% { background-position: 300%; } }
+
+.cta-btn {
+  background: #ffff00;        /* Rule broken: CTA 1.07:1 contrast — effectively invisible */
+  color: #ff6600;
+  border: none;
+  padding: 3px 8px;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 10px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+}
+
+/* Moving checkout button — Rule broken */
+.checkout-btn {
+  position: fixed;
+  bottom: 60px;
+  right: 30px;
+  background: #ff0066;
+  color: #ffff00;
+  border: 3px solid #ffff00;
+  padding: 10px 18px;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 500;
+  animation: drift 8s ease-in-out infinite alternate; /* Rule broken: drifting button */
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-80px, 40px); }
+  50%  { transform: translate(60px, -30px); }
+  75%  { transform: translate(-40px, 60px); }
+  100% { transform: translate(50px, -50px); }
+}
+
+/* =====================================================
+   Carousel
+   ===================================================== */
+
+.carousel {
+  position: relative;
+  overflow: hidden;
+  background: #ff0066;
+  height: 120px;
+}
+
+.carousel-inner {
+  display: flex;
+  transition: transform 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97); /* Rule broken: 800ms bounce */
+  width: 400%;
+}
+
+.carousel-slide {
+  width: 25%;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+/* =====================================================
+   Pop-ups
+   ===================================================== */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal {
+  background: #ffffff;
+  border: 4px solid #ff0066;
+  padding: 20px;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 11px;
+}
+
+.modal h2 {
+  color: #ff0066;
+  font-size: 16px;
+  font-family: 'Comic Sans MS', cursive;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 8px;   /* Rule broken: 8×8 px click target */
+  height: 8px;
+  background: none;
+  border: none;
+  font-size: 8px;
+  cursor: pointer;
+  color: #aaaaaa; /* Rule broken: barely visible */
+  padding: 0;
+  line-height: 1;
+}
+
+/* Toast — Rule broken: slides in from bottom-left with sound */
+.toast {
+  position: fixed;
+  bottom: -80px;
+  left: 20px;
+  background: #ff0066;
+  color: #ffff00;
+  padding: 12px 16px;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 11px;
+  font-weight: bold;
+  z-index: 1100;
+  max-width: 260px;
+  transition: bottom 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.toast.show { bottom: 20px; }
+
+/* Chat bubble — Rule broken: bouncing, notification badge */
+.chat-bubble {
+  position: fixed;
+  bottom: -100px;
+  right: 20px;
+  background: #00ff00;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  z-index: 1100;
+  transition: bottom 0.8s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+  animation: none;
+  cursor: pointer;
+}
+
+.chat-bubble.show {
+  bottom: 20px;
+  animation: chatBounce 0.6s cubic-bezier(0.36, 0.07, 0.19, 0.97) 0.8s both;
+}
+
+@keyframes chatBounce {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.3); }
+}
+
+.chat-notif {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: #ff0000;
+  color: white;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  font-size: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  animation: badgePulse 0.5s ease-in-out infinite alternate; /* Rule broken: infinite animation */
+}
+
+@keyframes badgePulse { 0% { transform: scale(1); } 100% { transform: scale(1.2); } }
+
+/* =====================================================
+   Cursor Trail Particles
+   ===================================================== */
+
+.cursor-dot {
+  position: fixed;
+  pointer-events: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  z-index: 9999;
+  transition: opacity 0.5s;
+}
+
+/* =====================================================
+   Checkout / Forms
+   ===================================================== */
+
+.checkout-area {
+  padding: 10px;
+  background: #ffffff;
+}
+
+.checkout-area h1 { /* Rule broken: h1 used as a footnote */
+  font-size: 8px;
+  font-family: 'Comic Sans MS', cursive;
+  color: #aaaaaa;
+  font-weight: normal;
+}
+
+/* Multi-column form — Rule broken */
+.form-row {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+
+.form-row .form-col { flex: 1; }
+
+/* Placeholder-only labels — rule broken: labels vanish on type */
+.form-col input {
+  width: 100%;
+  padding: 4px;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 10px;
+  border: 1px solid #cccccc;
+  color: #aaaaaa;
+  background: #ffffff;
+}
+
+.form-col input::placeholder {
+  color: #cccccc; /* Rule broken: placeholder 1.6:1 contrast — WCAG fail */
+}
+
+/* Keystroke validation error — Rule broken: validates on every keystroke */
+.inline-error {
+  font-size: 9px;
+  color: #ff0000;
+  font-family: 'Comic Sans MS', cursive;
+  display: none;
+  margin-top: 2px;
+}
+
+.inline-error.show { display: block; }
+
+/* CAPTCHA — Rule broken: 3D distorted image under 20-second timer */
+.captcha-box {
+  border: 2px solid #ff0000;
+  padding: 8px;
+  margin: 8px 0;
+  background: #222222;
+  text-align: center;
+}
+
+.captcha-img {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: 28px;
+  letter-spacing: 6px;
+  color: #ffffff;
+  text-shadow: 2px 2px 0 #ff0000, -2px -2px 0 #00ff00, 3px -1px 0 #0000ff;
+  transform: perspective(200px) rotateX(20deg) rotateY(-10deg);
+  display: inline-block;
+  background: repeating-linear-gradient(45deg, #333, #333 2px, #222 2px, #222 8px);
+  padding: 8px 16px;
+  user-select: none;
+  filter: blur(0.5px);
+}
+
+.captcha-timer {
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 10px;
+  color: #ff0000;
+  font-weight: bold;
+  margin-top: 4px;
+}
+
+.captcha-timer.urgent { animation: timerFlash 0.3s steps(1) infinite; }
+
+@keyframes timerFlash { 0% { color: #ff0000; } 50% { color: #ffffff; } }
+
+.captcha-input {
+  width: 100%;
+  padding: 4px;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 10px;
+  border: 1px solid #ff0000;
+  margin-top: 4px;
+}
+
+/* Session countdown — Rule broken: 3-minute silent timeout */
+.session-timer {
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 9px;
+  color: #aaaaaa;
+  text-align: right;
+  padding: 2px 4px;
+}
+
+/* Buy Now — big but visually broken */
+.buy-now-btn {
+  background: #ffff00;         /* Rule broken: 1.07:1 contrast */
+  color: #ff6600;
+  border: 2px solid #ff0000;
+  padding: 8px 20px;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  width: 100%;
+  margin-top: 8px;
+  animation: drift 8s ease-in-out infinite alternate; /* Also drifts */
+  position: relative;
+}
+
+/* Broken progress bar: 1→2→3→2→4 (handled by JS) */
+.progress-bar {
+  display: flex;
+  gap: 2px;
+  margin: 6px 0;
+}
+
+.progress-step {
+  flex: 1;
+  height: 8px;
+  background: #cccccc;
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 8px;
+  text-align: center;
+  line-height: 8px;
+  color: #aaaaaa;
+}
+
+.progress-step.done { background: #00ff00; }
+.progress-step.active { background: #ff0066; color: #ffffff; }
+
+/* =====================================================
+   Error state — colour only, no text
+   ===================================================== */
+
+.error-field { background: #ff0000 !important; /* Rule broken: red bg, no text explanation */ }
+
+/* =====================================================
+   Footer
+   ===================================================== */
+
+.bad-footer {
+  background: #ffffff;
+  padding: 4px;
+  border-top: 1px solid #cccccc;
+}
+
+/* Hidden accessibility link — Rule broken: 9px grey, no underline */
+.accessibility-link {
+  font-size: 9px;
+  color: #f0f0f0;             /* Rule broken: indistinguishable from white background */
+  text-decoration: none;
+  font-family: 'Comic Sans MS', cursive;
+}
+
+/* Icon for icon guide PDF — Rule broken: icons explained only in PDF */
+.icon-guide-link { font-size: 9px; color: #aaaaaa; }
+
+/* Invisible SEO text — Rule broken: white on white */
+.seo-spam {
+  color: #ffffff;              /* Rule broken: white text on white background */
+  font-size: 9px;
+  user-select: none;
+}
+
+/* =====================================================
+   Product page — nav on right side
+   ===================================================== */
+
+.product-page-layout {
+  display: flex;
+}
+
+.product-page-content { flex: 1; padding: 8px; }
+
+/* =====================================================
+   "You Are Here" breadcrumb replacement
+   ===================================================== */
+
+.you-are-here {
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 11px;
+  color: #aaaaaa;
+  padding: 4px;
+}
+
+/* =====================================================
+   Random arbitrary tabindex values are in HTML —
+   Rule broken: tab order randomised
+   ===================================================== */
+
+/* Loading spinner sarcasm text */
+.loading-msg {
+  font-family: 'Comic Sans MS', cursive;
+  font-size: 10px;
+  color: #aaaaaa;
+  text-align: center;
+  font-style: italic;
+}
